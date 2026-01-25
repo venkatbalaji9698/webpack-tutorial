@@ -1,0 +1,12 @@
+{
+  "name": "webpack-tutorial",
+  "version": "1.0.0",
+  "description": "webpack learning from scratch",
+  "license": "ISC",
+  "author": "Venkat",
+  "type": "commonjs",
+  "main": "index.html",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
