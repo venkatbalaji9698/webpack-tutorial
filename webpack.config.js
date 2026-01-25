@@ -52,7 +52,15 @@ module.exports = {
       filename: "index.html", // Output file
       inject: "body", // Auto-injects scripts into the `<body>`
     }),
-  ]
+  ],
+  devServer: {
+    port: 3000, // Change this to your desired port (default is 8080)
+    open: true, // Automatically open browser
+    hot: true, // Enable hot module replacement
+    static: {
+      directory: path.join(__dirname, "dist"),
+    },
+  }
 };
 
 // Dynamic Output Filenames (For Caching)
