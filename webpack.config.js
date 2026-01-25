@@ -48,7 +48,7 @@ module.exports = {
     new MiniCssExtractPlugin({ filename: "style.[contenthash].css" }), // Extracted CSS file
     new CleanWebpackPlugin(), // Cleans the `dist` folder before each build
     new HtmlWebpackPlugin({
-      template: "./index.html", // Uses your existing HTML file
+      template: "./public/index.html", // Uses your existing HTML file
       filename: "index.html", // Output file
       inject: "body", // Auto-injects scripts into the `<body>`
     }),
