@@ -1,12 +1,11 @@
 import "./index.scss";
 
-class Header {
-  render() {
-    const header = document.createElement("header");
-    header.innerHTML = "My App";
-    header.classList.add("header");
-    document.body.appendChild(header);
-  }
-}
+const Header = () => {
+  return (
+    <header className="header">
+      <h1>Hello React + Webpack 🚀</h1>
+    </header>
+  );
+};
 
 export default Header;

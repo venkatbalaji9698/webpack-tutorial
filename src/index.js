@@ -1,23 +1,7 @@
-import displayHelloWorld from "./helloWorld";
-import addImage from "./addImage";
-import Header from "./components/Header";
-import Button from "./components/Button";
+import { createRoot } from 'react-dom/client';
+import App from './App';
 
-displayHelloWorld();
-addImage();
+const container = document.getElementById('root');
+const root = createRoot(container);
 
-const header = new Header();
-header.render();
-
-const button = new Button();
-button.render();
-
-// ES6 to ES5
-const multiply = (a, b) => {
-  const c = a * b;
-  console.log(`Multiplication of ${a} and ${b} is ${c}`);
-};
-
-multiply(2, 3);
-
-console.log("ass");
+root.render(<App />);
