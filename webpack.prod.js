@@ -3,22 +3,28 @@ const TerserPlugin = require("terser-webpack-plugin");
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 const { CleanWebpackPlugin } = require("clean-webpack-plugin");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
+const Dotenv = require('dotenv-webpack');
 
 module.exports = {
+  mode: "production",
   entry: "./src/index.js", // Entry point file
   output: {
     filename: "bundle.[contenthash].js", // Name of the output file
     path: path.resolve(__dirname, "./dist"), // Absolute path to output directory
-    publicPath: "/", // Use "/" for dev server, "./" for production builds
+    publicPath: "./", // Use "/" for dev server, "./" for production builds
     // clean: true, // Cleans old files in the output directory (Webpack 5+ feature)
   },
-  mode: "development",
   module: {
     rules: [
       {
         test: /\.(jpg|jpeg|png|svg)/,
         use: "file-loader",
       },
+      // instead of file-loader, we can use asset/resource which is webpack 5+ feature
+      // {
+      //   test: /\.(jpg|jpeg|png|svg)$/i,
+      //   type: "asset/resource"
+      // },
       {
         test: /\.css$/,
         use: ["style-loader", "css-loader"],
@@ -44,7 +50,14 @@ module.exports = {
     ],
   },
   plugins: [
-    new TerserPlugin(), // to minify javascript code
+    new TerserPlugin({ // removes console.logs, debuggers from the build.
+      terserOptions: {
+        compress: {
+          drop_console: true,
+          drop_debugger: true
+        }
+      }
+    }),
     new MiniCssExtractPlugin({ filename: "style.[contenthash].css" }), // Extracted CSS file
     new CleanWebpackPlugin(), // Cleans the `dist` folder before each build
     new HtmlWebpackPlugin({
@@ -52,15 +65,13 @@ module.exports = {
       filename: "index.html", // Output file
       inject: "body", // Auto-injects scripts into the `<body>`
     }),
+    new Dotenv({
+      path: './.env.prod'
+    })
   ],
-  devServer: {
-    port: 3000, // Change this to your desired port (default is 8080)
-    open: true, // Automatically open browser
-    hot: true, // Enable hot module replacement
-    static: {
-      directory: path.join(__dirname, "dist"),
-    },
-  }
+  resolve: {
+    extensions: ['.js', '.jsx'], // This lets you import without writing .jsx.
+  },
 };
 
 // Dynamic Output Filenames (For Caching)
