@@ -1,11 +1,32 @@
+import { useEffect, useState } from "react";
+import Button from "../Button";
 import image from "./sachin.jpeg";
 
 const Content = () => {
+  const [users, setUsers] = useState([]);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const url = `${process.env.API_BASE_URL}/users`;
+      const response = await fetch(url);
+      const data = await response.json();
+      setUsers(data);
+    };
+
+    fetchData();
+  }, []);
+
   return (
-    <content>
+    <div>
       <p>This app is bundled using Webpack</p>
       <img src={image} alt="Webpack" />
-    </content>
+      <Button />
+      {users.map((user) => (
+        <div key={user.id}>
+          <span>{user.name}</span>
+        </div>
+      ))}
+    </div>
   );
 };
 

@@ -1,12 +1,9 @@
 import "./index.scss";
 
-class Button {
-  render() {
-    const button = document.createElement("button");
-    button.innerHTML = "Click me";
-    button.classList.add("primar-btn");
-    document.body.appendChild(button);
-  }
-}
+const Button = () => {
+  return (
+    <button className="primary-btn">Click me</button>
+  );
+};
 
 export default Button;
