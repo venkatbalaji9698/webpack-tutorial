@@ -7,7 +7,7 @@ const Dotenv = require('dotenv-webpack');
 
 module.exports = {
   mode: "production",
-  entry: "./src/index.js", // Entry point file
+  entry: "./src/index.tsx", // Entry point file
   output: {
     filename: "bundle.[contenthash].js", // Name of the output file
     path: path.resolve(__dirname, "./dist"), // Absolute path to output directory
@@ -43,14 +43,15 @@ module.exports = {
         ],
       },
       {
-        test: /\.js|jsx$/,
+        test: /\.(js|jsx|ts|tsx)$/,
         exclude: /node_modules/,
         use: "babel-loader",
       },
     ],
   },
   plugins: [
-    new TerserPlugin({ // removes console.logs, debuggers from the build.
+    new TerserPlugin({
+      // removes console.logs, debuggers from the build.
       terserOptions: {
         compress: {
           drop_console: true,
@@ -70,7 +71,7 @@ module.exports = {
     })
   ],
   resolve: {
-    extensions: ['.js', '.jsx'], // This lets you import without writing .jsx.
+    extensions: [".js", ".jsx", ".ts", ".tsx"], // imports doesn't need extensions with this config
   },
 };
 

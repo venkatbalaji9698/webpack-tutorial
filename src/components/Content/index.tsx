@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
+import Image from "../Image";
 import Button from "../Button";
-import image from "./sachin.jpeg";
+import {User} from "../../types";
 
 const Content = () => {
-  const [users, setUsers] = useState([]);
+  const [users, setUsers] = useState<User[]>([]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -19,7 +20,7 @@ const Content = () => {
   return (
     <div>
       <p>This app is bundled using Webpack</p>
-      <img src={image} alt="Webpack" />
+      <Image />
       <Button />
       {users.map((user) => (
         <div key={user.id}>
